@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F26B1D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+<title>OOKM Food Lab 示範（合成模擬｜零 API）</title>
+</head>
+<body>
+<header>
+  <h1>OOKM 飲食記錄</h1>
+  <span class="badge">合成模擬｜零 API</span>
+</header>
+<div class="demo-banner" role="note">合成模擬｜零 API｜非真正認相｜唔好上載學生相</div>
+<main>
+  <div id="net" class="net" hidden>離線中：相片會先存喺本機，上線後自動處理</div>
+  <section class="capture">
+    <label class="btn primary big"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 13a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg> 影相<input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
+    <label class="btn big"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H4zm0 2h16v7.5l-4-4-4.5 4.5-2.5-2.5L4 17V7zm4.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg> 選相<input id="pick" type="file" accept="image/*" multiple hidden></label>
+  </section>
+  <p id="toast" class="toast" hidden></p>
+  <section id="today" class="card today"><span class="muted">載入今日記錄…</span></section>
+  <section id="jobs"></section>
+  <section id="meals"></section>
+  <details class="card"><summary>處理記錄（模型／時間／配額／嘗試／失敗原因）</summary><div id="log"></div></details>
+  <details class="card"><summary>測試工具</summary>
+    <label class="row"><input type="checkbox" id="simOffline"> 模擬離線</label>
+    <label class="row"><input type="checkbox" id="simFail"> 下次分析刻意失敗</label>
+    <div class="row"><button class="btn" data-act="demo" data-seed="A">合成示範相 A</button><button class="btn" data-act="demo" data-seed="B">合成示範相 B</button></div>
+    <div class="row"><button class="btn danger" data-act="clearMeals">清除全部餐點</button></div>
+    <p class="muted">示範相純粹係彩色圖，只用嚟測試流程；結果由「合成模擬」生成，並非真實認相。</p>
+  </details>
+  <p class="muted foot">營養表版本 <span id="nv"></span>｜營養數字只由固定營養表按克數計算｜原型，非醫療建議</p>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
